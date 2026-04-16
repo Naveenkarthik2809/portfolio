@@ -5,8 +5,8 @@ import { FiExternalLink } from 'react-icons/fi'
 const profiles = [
   {
     platform: 'LeetCode',
-    handle: '@naveenkarthik',
-    url: 'https://leetcode.com/naveenkarthik',
+    handle: '@Naveen_Karthik_B',
+    url: 'https://leetcode.com/u/Naveen_Karthik_B/',
     stats: [
       { label: 'Problems Solved', value: '200+' },
       { label: 'Contest Rating', value: '1500+' },
@@ -16,8 +16,8 @@ const profiles = [
   },
   {
     platform: 'Skillrack',
-    handle: '@naveenkarthik',
-    url: 'https://www.skillrack.com',
+    handle: '@Naveen Karthik B',
+    url: 'https://www.skillrack.com/faces/resume.xhtml?id=515001&key=9a95ee713551d1cde381cb75b9a0ef51f50aceac',
     stats: [
       { label: 'Programs Solved', value: '500+' },
       { label: 'Certificates', value: '10+' },

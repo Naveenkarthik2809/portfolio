@@ -61,8 +61,9 @@ export default function Hero() {
               View Projects
             </button>
             <a
-              href="/resume.pdf"
-              download
+              href="https://drive.google.com/file/d/1eoiQ6sFjZS99Hsu4lovtgLXaGkOHb6bf/view?usp=drive_link"
+              target="_blank"
+              rel="noreferrer"
               className="btn-outline"
             >
               Download Resume
