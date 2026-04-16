@@ -7,7 +7,7 @@ import { FiGithub, FiLinkedin } from 'react-icons/fi'
 const contactInfo = [
   { icon: <HiPhone size={18} />, label: 'Phone', value: '+91 8778917411', href: 'tel:+918778917411' },
   { icon: <HiMail size={18} />, label: 'Email', value: 'naveenkarthik4518@gmail.com', href: 'mailto:naveenkarthik4518@gmail.com' },
-  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'linkedin.com/in/naveenkarthik', href: 'https://linkedin.com/in/naveenkarthik' },
+  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'linkedin.com/in/naveen-karthik-b-486a70333', href: 'https://www.linkedin.com/in/naveen-karthik-b-486a70333/' },
   { icon: <FiGithub size={18} />, label: 'GitHub', value: 'github.com/naveenkarthik', href: 'https://github.com/naveenkarthik' },
 ]
 

@@ -2,7 +2,7 @@ import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 
 const socials = [
   { icon: <FiGithub size={16} />, href: 'https://github.com/naveenkarthik' },
-  { icon: <FiLinkedin size={16} />, href: 'https://linkedin.com/in/naveenkarthik' },
+  { icon: <FiLinkedin size={16} />, href: 'https://www.linkedin.com/in/naveen-karthik-b-486a70333/' },
   { icon: <FiMail size={16} />, href: 'mailto:naveenkarthik4518@gmail.com' },
 ]
 
