@@ -9,17 +9,22 @@ const certs = [
     desc: 'Core Java fundamentals, OOP principles, exception handling, and collections framework.',
   },
   {
-    title: 'Data Structures & Algorithms',
+    title: 'Data Structures using C and C++',
     issuer: 'Udemy',
     desc: 'Comprehensive DSA course covering arrays, trees, graphs, dynamic programming, and complexity analysis.',
   },
   {
-    title: 'C / C++ Programming Training',
+    title: 'Completion of C++ Training',
     issuer: 'IIT Bombay (NPTEL)',
-    desc: 'Structured programming, memory management, pointers, and systems-level programming concepts.',
+    desc: 'Structured C++ programming, memory management, pointers, OOP, and systems-level programming concepts.',
   },
   {
-    title: 'SQL',
+    title: 'Completion of C Training',
+    issuer: 'IIT Bombay (NPTEL)',
+    desc: 'Structured C programming, memory management, pointers, and systems-level programming concepts.',
+  },
+  {
+    title: 'SQL (Basic & Intermediate)',
     issuer: 'HackerRank',
     desc: 'Relational database design, complex queries, joins, aggregations, and query optimization.',
   },

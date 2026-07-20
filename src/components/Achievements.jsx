@@ -5,6 +5,13 @@ import { HiStar, HiLightningBolt } from 'react-icons/hi'
 const achievements = [
   {
     icon: <HiStar size={24} />,
+    title: 'FixForward — HYRUP Hackathon Finalist',
+    org: 'HYRUP',
+    desc: 'Selected as a finalist in the FixForward hackathon organized by HYRUP, competing with an innovative tech solution among teams from across the country.',
+    tag: 'Hackathon',
+  },
+  {
+    icon: <HiStar size={24} />,
     title: 'Hackanova Finalist',
     org: 'PSG College of Technology',
     desc: 'Selected as a finalist in Hackanova, a prestigious national-level hackathon hosted by PSG Tech, competing among hundreds of teams with an innovative tech solution.',
@@ -13,7 +20,7 @@ const achievements = [
   {
     icon: <HiLightningBolt size={24} />,
     title: 'Astronova Participant',
-    org: 'CIT (Chennai Institute of Technology)',
+    org: 'Coimbatore Institute of Technology',
     desc: 'Participated in Astronova, a competitive technical event at CIT, showcasing problem-solving skills and technical expertise in a high-pressure environment.',
     tag: 'Technical Event',
   },

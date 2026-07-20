@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import AmbientCanvas from './components/AmbientCanvas'
+import MouseGlow from './components/MouseGlow'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
+import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import Achievements from './components/Achievements'
@@ -38,15 +41,18 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <div style={{ position: 'relative' }}>
+      <AmbientCanvas />
+      <MouseGlow />
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
       {!loading && (
         <>
           <Navbar />
-          <main>
+          <main style={{ position: 'relative', zIndex: 10 }}>
             <Hero />
             <About />
             <Skills />
+            <Experience />
             <Projects />
             <Certifications />
             <Achievements />
@@ -56,6 +62,6 @@ export default function App() {
           <Footer />
         </>
       )}
-    </>
+    </div>
   )
 }

@@ -61,7 +61,7 @@ export default function Hero() {
               View Projects
             </button>
             <a
-              href="https://drive.google.com/file/d/1eoiQ6sFjZS99Hsu4lovtgLXaGkOHb6bf/view?usp=drive_link"
+              href="https://drive.google.com/drive/folders/1hoOZzWe_wgC1PxoR_V1PHNlacpL2BECj?usp=sharing"
               target="_blank"
               rel="noreferrer"
               className="btn-outline"

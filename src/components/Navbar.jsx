@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { HiMenu, HiX } from 'react-icons/hi'
 
-const links = ['Home', 'About', 'Skills', 'Projects', 'Certifications', 'Achievements', 'Coding', 'Contact']
+const links = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Certifications', 'Achievements', 'Coding', 'Contact']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -25,7 +25,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-bg/95 backdrop-blur-md border-b border-border' : 'bg-transparent'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${scrolled ? 'bg-bg/95 backdrop-blur-md border-b border-border' : 'bg-transparent'}`}>
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <span className="font-mono text-accent font-semibold tracking-wider text-sm">NK.</span>
 

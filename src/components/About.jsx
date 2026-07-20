@@ -2,10 +2,10 @@ import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 
 const stats = [
-  { label: 'Projects Built', value: '10+' },
-  { label: 'Certifications', value: '4+' },
-  { label: 'LeetCode Solved', value: '200+' },
-  { label: 'Hackathons', value: '2+' },
+  { label: 'Projects Built', value: '6+' },
+  { label: 'Certifications', value: '5+' },
+  { label: 'LeetCode Solved', value: '250+' },
+  { label: 'Hackathons', value: '3+' },
 ]
 
 export default function About() {

@@ -5,37 +5,45 @@ import { FiGithub, FiExternalLink } from 'react-icons/fi'
 const projects = [
   {
     title: 'PlantShield AI',
-    subtitle: 'Renewable Energy Forecasting',
+    subtitle: 'Plant Disease Detection & Renewable Energy Forecasting',
     description:
-      'An AI-powered platform that detects plant diseases from leaf images using deep learning models, combined with renewable energy forecasting to optimize agricultural sustainability.',
-    tech: ['Python', 'TensorFlow', 'React', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/naveenkarthik',
+      'An AI-powered platform that detects plant diseases from leaf images using deep learning (CNN/TensorFlow). Combined with an ML-based renewable energy forecasting system for solar and wind plants, integrating Groq-powered LLM insights, real-time weather data, JWT authentication, and automated schedule optimization for grid compliance.',
+    tech: ['Python', 'Flask', 'scikit-learn', 'Groq API', 'React', 'Tailwind CSS', 'SQLite', 'JWT'],
+    github: 'https://github.com/Naveenkarthik2809/plantshieldAI',
+    featured: true,
+  },
+  {
+    title: 'Adaptive AI Learning Companion',
+    subtitle: 'Personalized AI Learning Assistant',
+    description:
+      'A personalized AI learning assistant built with React.js, TypeScript, and WebAssembly. Leverages RunAnywhere SDK and WebGPU for client-side AI inference, delivering adaptive learning experiences with zero server dependency.',
+    tech: ['React.js', 'TypeScript', 'WebAssembly', 'WebGPU', 'Web Workers', 'Vercel'],
+    github: 'https://github.com/Naveenkarthik2809/AI-Learning-Assistant',
     featured: true,
   },
   {
     title: 'SecureVote',
     subtitle: 'Digital Voting Platform',
     description:
-      'A tamper-proof digital voting system with end-to-end encryption, real-time result tracking, and multi-factor authentication ensuring election integrity.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-    github: 'https://github.com/naveenkarthik',
-    featured: true,
+      'A secure full-stack digital voting system with JWT-based authentication and role-based access control (Admin, Officer, Voter). Implemented Spring Boot REST APIs for election management, candidate registration, secure vote casting, and real-time result publishing.',
+    tech: ['Spring Boot', 'React', 'JWT', 'REST APIs', 'MongoDB'],
+    github: 'https://github.com/Naveenkarthik2809',
+  },
+  {
+    title: 'Fitness Tracking App',
+    subtitle: 'Full Stack Health & Wellness App',
+    description:
+      'A full-stack fitness tracking web application with secure authentication and personalized dashboards. Built with Express.js, MongoDB, JWT, and bcrypt. Features user registration/login, real-time fitness statistics, and profile management following MVC architecture.',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Axios'],
+    github: 'https://github.com/Naveenkarthik2809',
   },
   {
     title: 'E-Commerce Website',
     subtitle: 'Full Stack Shopping Platform',
     description:
-      'A fully functional e-commerce platform with product catalog, cart management, secure checkout, order tracking, and an admin dashboard.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe'],
-    github: 'https://github.com/naveenkarthik',
-  },
-  {
-    title: 'Fitness Tracking App',
-    subtitle: 'Health & Wellness Web App',
-    description:
-      'A responsive fitness tracker that logs workouts, tracks progress with visual charts, sets goals, and provides personalized exercise recommendations.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Chart.js', 'REST API'],
-    github: 'https://github.com/naveenkarthik',
+      'A full-stack e-commerce platform with responsive UI design, secure user authentication, product catalog management, shopping cart functionality, and streamlined order processing workflow ensuring smooth navigation and optimized front-end performance.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'MongoDB'],
+    github: 'https://github.com/Naveenkarthik2809',
   },
 ]
 

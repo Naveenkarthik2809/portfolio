@@ -4,27 +4,23 @@ import { useInView } from '../hooks/useInView'
 const skillGroups = [
   {
     category: 'Languages',
-    skills: ['C', 'C++', 'Java', 'HTML', 'CSS'],
+    skills: ['C', 'C++', 'Java', 'Python', 'HTML', 'CSS'],
   },
   {
-    category: 'Frontend',
-    skills: ['ReactJS', 'Responsive UI', 'Tailwind CSS', 'JavaScript'],
-  },
-  {
-    category: 'Backend',
-    skills: ['Node.js', 'Express.js', 'REST APIs'],
+    category: 'Technologies / Frameworks',
+    skills: ['FastAPI', 'React.js', 'Next.js', 'Node.js', 'Express.js', 'Tailwind CSS'],
   },
   {
     category: 'Database',
-    skills: ['MongoDB', 'SQL', 'Mongoose'],
+    skills: ['MySQL', 'MongoDB', 'PostgreSQL', 'Snowflake'],
   },
   {
-    category: 'Tools & Cloud',
-    skills: ['Git', 'GitHub', 'Postman', 'AWS', 'Vercel'],
+    category: 'Tools',
+    skills: ['GitHub', 'Docker', 'AWS', 'Git', 'Vercel'],
   },
   {
-    category: 'Concepts',
-    skills: ['DSA', 'OOP', 'DBMS', 'Computer Networks', 'OS'],
+    category: 'Core Concepts',
+    skills: ['DSA', 'OOPS', 'DBMS', 'ELT Pipelines', 'REST APIs', 'MVC Architecture'],
   },
 ]
 
