@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AmbientCanvas from './components/AmbientCanvas'
 import MouseGlow from './components/MouseGlow'
+import SectionDivider from './components/SectionDivider'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -50,13 +51,21 @@ export default function App() {
           <Navbar />
           <main style={{ position: 'relative', zIndex: 10 }}>
             <Hero />
+            <SectionDivider index={0} />
             <About />
+            <SectionDivider index={1} />
             <Skills />
+            <SectionDivider index={2} />
             <Experience />
+            <SectionDivider index={3} />
             <Projects />
+            <SectionDivider index={4} />
             <Certifications />
+            <SectionDivider index={5} />
             <Achievements />
+            <SectionDivider index={6} />
             <CodingProfiles />
+            <SectionDivider index={7} />
             <Contact />
           </main>
           <Footer />
