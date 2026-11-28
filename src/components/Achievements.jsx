@@ -1,30 +1,88 @@
 import { motion } from 'framer-motion'
+import { HiStar, HiLightningBolt, HiAcademicCap, HiBadgeCheck, HiExternalLink } from 'react-icons/hi'
 import { useInView } from '../hooks/useInView'
-import { HiStar, HiLightningBolt } from 'react-icons/hi'
+import achievements from '../data/achievements'
 
-const achievements = [
-  {
-    icon: <HiStar size={24} />,
-    title: 'FixForward — HYRUP Hackathon Finalist',
-    org: 'HYRUP',
-    desc: 'Selected as a finalist in the FixForward hackathon organized by HYRUP, competing with an innovative tech solution among teams from across the country.',
-    tag: 'Hackathon',
-  },
-  {
-    icon: <HiStar size={24} />,
-    title: 'Hackanova Finalist',
-    org: 'PSG College of Technology',
-    desc: 'Selected as a finalist in Hackanova, a prestigious national-level hackathon hosted by PSG Tech, competing among hundreds of teams with an innovative tech solution.',
-    tag: 'Hackathon',
-  },
-  {
-    icon: <HiLightningBolt size={24} />,
-    title: 'Astronova Participant',
-    org: 'Coimbatore Institute of Technology',
-    desc: 'Participated in Astronova, a competitive technical event at CIT, showcasing problem-solving skills and technical expertise in a high-pressure environment.',
-    tag: 'Technical Event',
-  },
-]
+const ICONS = {
+  star:      <HiStar size={18} />,
+  lightning: <HiLightningBolt size={18} />,
+  trophy:    <HiAcademicCap size={18} />,
+  medal:     <HiBadgeCheck size={18} />,
+}
+
+const tagColors = {
+  Hackathon:         'text-accent border-accent/25 bg-accent/6',
+  'Technical Event': 'text-blue-400 border-blue-500/20 bg-blue-500/8',
+  Award:             'text-emerald-400 border-emerald-500/20 bg-emerald-500/8',
+  Competition:       'text-purple-400 border-purple-500/20 bg-purple-500/8',
+}
+const defaultTag = 'text-muted border-border/60 bg-white/3'
+
+function AchievementCard({ item, index, inView }) {
+  const icon = ICONS[item.icon] ?? ICONS.star
+  const tagClass = tagColors[item.tag] ?? defaultTag
+
+  return (
+    <motion.div
+      className="group relative rounded-2xl border border-border flex flex-col h-full
+                 overflow-hidden hover:border-accent/30 transition-all duration-300"
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      style={{ background: 'linear-gradient(145deg, #191919 0%, #161616 100%)' }}
+    >
+      {/* Top accent line */}
+      <div className="absolute top-0 left-0 right-0 h-px
+                      bg-gradient-to-r from-transparent via-accent/30 to-transparent
+                      opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+      <div className="p-6 flex flex-col flex-1">
+        {/* Icon + tag row */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2.5">
+            {/* Icon circle */}
+            <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20
+                            flex items-center justify-center text-accent shrink-0">
+              {icon}
+            </div>
+            <span className={`text-[9px] font-mono tracking-[0.15em] uppercase
+                              px-2.5 py-1 rounded-full border ${tagClass}`}>
+              {item.tag}
+            </span>
+          </div>
+          {item.year && (
+            <span className="text-[10px] font-mono text-muted shrink-0">{item.year}</span>
+          )}
+        </div>
+
+        {/* Title */}
+        <h3 className="text-[15px] font-semibold text-white leading-snug mb-1.5
+                       group-hover:text-accent transition-colors duration-200">
+          {item.title}
+        </h3>
+
+        {/* Organisation */}
+        <p className="text-[11px] font-mono text-accent/80 mb-3">{item.org}</p>
+
+        {/* Description */}
+        <p className="text-sm text-gray-400 leading-[1.75] flex-1">{item.desc}</p>
+
+        {/* Optional link */}
+        {item.link && (
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted
+                       hover:text-accent transition-colors duration-200 w-fit"
+          >
+            Learn more <HiExternalLink size={11} />
+          </a>
+        )}
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Achievements() {
   const [ref, inView] = useInView()
@@ -42,30 +100,14 @@ export default function Achievements() {
           <h2 className="section-title">Achievements</h2>
           <div className="section-divider" />
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {achievements.map((a, i) => (
-              <motion.div
-                key={a.title}
-                className="card group relative overflow-hidden"
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.15 }}
-              >
-                <div className="absolute top-0 left-0 w-1 h-full bg-accent rounded-l-xl" />
-                <div className="pl-4">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="text-accent">{a.icon}</div>
-                    <span className="text-[10px] font-mono text-muted border border-border px-2 py-0.5 rounded">
-                      {a.tag}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-accent transition-colors duration-200">
-                    {a.title}
-                  </h3>
-                  <p className="text-xs font-mono text-accent mb-3">{a.org}</p>
-                  <p className="text-gray-400 text-sm leading-relaxed">{a.desc}</p>
-                </div>
-              </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {achievements.map((item, i) => (
+              <AchievementCard
+                key={item.id}
+                item={item}
+                index={i}
+                inView={inView}
+              />
             ))}
           </div>
         </motion.div>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { useInView } from '../hooks/useInView'
 import { FiExternalLink } from 'react-icons/fi'
+import { useInView } from '../hooks/useInView'
 
 const profiles = [
   {
@@ -8,11 +8,12 @@ const profiles = [
     handle: '@Naveen_Karthik_B',
     url: 'https://leetcode.com/u/Naveen_Karthik_B/',
     stats: [
-      { label: 'Problems Solved', value: '250+' },
-      { label: 'Max Rating', value: '1500' },
-      { label: 'Global Rank', value: '925860' },
+      { label: 'Problems Solved', value: '370+' },
+      { label: 'Max Rating', value: '1679' },
+      { label: 'Global Rank', value: '388,001' },
     ],
     color: '#f89f1b',
+    colorDim: 'rgba(248,159,27,0.08)',
   },
   {
     platform: 'Skillrack',
@@ -24,6 +25,7 @@ const profiles = [
       { label: 'Certificates', value: '10+' },
     ],
     color: '#c8a96e',
+    colorDim: 'rgba(200,169,110,0.08)',
   },
 ]
 
@@ -43,37 +45,69 @@ export default function CodingProfiles() {
           <h2 className="section-title">Coding Profiles</h2>
           <div className="section-divider" />
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5">
             {profiles.map((p, i) => (
               <motion.div
                 key={p.platform}
-                className="card group"
+                className="relative rounded-2xl border border-border overflow-hidden
+                           hover:border-accent/25 transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
+                style={{
+                  background: 'linear-gradient(145deg, #191919 0%, #161616 100%)',
+                }}
               >
-                <div className="flex items-center justify-between mb-6">
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{p.platform}</h3>
-                    <p className="text-xs font-mono mt-0.5" style={{ color: p.color }}>{p.handle}</p>
-                  </div>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-accent border border-border hover:border-accent/50 px-3 py-1.5 rounded-md transition-all duration-200"
-                  >
-                    Visit <FiExternalLink size={12} />
-                  </a>
-                </div>
+                {/* Colour accent strip at top */}
+                <div
+                  className="absolute top-0 left-0 right-0 h-px"
+                  style={{ background: `linear-gradient(90deg, transparent, ${p.color}60, transparent)` }}
+                />
 
-                <div className="grid grid-cols-3 gap-3">
-                  {p.stats.map(s => (
-                    <div key={s.label} className="bg-bg rounded-lg p-3 text-center border border-border">
-                      <div className="text-lg font-bold" style={{ color: p.color }}>{s.value}</div>
-                      <div className="text-[10px] text-muted mt-0.5 leading-tight">{s.label}</div>
+                <div className="p-7">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-6">
+                    <div>
+                      <h3 className="text-xl font-bold text-white tracking-tight">
+                        {p.platform}
+                      </h3>
+                      <p className="text-xs font-mono mt-1" style={{ color: p.color }}>
+                        {p.handle}
+                      </p>
                     </div>
-                  ))}
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-ghost text-xs border border-border hover:border-accent/40"
+                      style={{ borderRadius: '8px', padding: '6px 12px' }}
+                      aria-label={`Visit ${p.platform} profile`}
+                    >
+                      Profile <FiExternalLink size={11} />
+                    </a>
+                  </div>
+
+                  {/* Stats */}
+                  <div className="grid grid-cols-3 gap-3">
+                    {p.stats.map(s => (
+                      <div
+                        key={s.label}
+                        className="rounded-xl border border-border/60 p-4 text-center
+                                   flex flex-col items-center gap-1"
+                        style={{ background: p.colorDim }}
+                      >
+                        <span
+                          className="text-2xl font-bold leading-none tracking-tight"
+                          style={{ color: p.color }}
+                        >
+                          {s.value}
+                        </span>
+                        <span className="text-[9px] font-mono text-muted leading-tight text-center">
+                          {s.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}

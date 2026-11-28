@@ -1,28 +1,14 @@
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import skillGroups from '../data/skills'
 
-const skillGroups = [
-  {
-    category: 'Languages',
-    skills: ['C', 'C++', 'Java', 'Python', 'HTML', 'CSS'],
-  },
-  {
-    category: 'Technologies / Frameworks',
-    skills: ['FastAPI', 'React.js', 'Next.js', 'Node.js', 'Express.js', 'Tailwind CSS'],
-  },
-  {
-    category: 'Database',
-    skills: ['MySQL', 'MongoDB', 'PostgreSQL', 'Snowflake'],
-  },
-  {
-    category: 'Tools',
-    skills: ['GitHub', 'Docker', 'AWS', 'Git', 'Vercel'],
-  },
-  {
-    category: 'Core Concepts',
-    skills: ['DSA', 'OOPS', 'DBMS', 'ELT Pipelines', 'REST APIs', 'MVC Architecture'],
-  },
-]
+const categoryIcons = {
+  'Languages': '{ }',
+  'Technologies / Frameworks': '</> ',
+  'Database': '⌗',
+  'Tools & DevOps': '⚙',
+  'Core Concepts': '◈',
+}
 
 export default function Skills() {
   const [ref, inView] = useInView()
@@ -40,22 +26,38 @@ export default function Skills() {
           <h2 className="section-title">Skills</h2>
           <div className="section-divider" />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {skillGroups.map((group, gi) => (
               <motion.div
                 key={group.category}
-                className="card group"
+                className="group relative rounded-2xl border border-border bg-card p-6 overflow-hidden
+                           hover:border-accent/30 transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: gi * 0.08 }}
+                transition={{ duration: 0.5, delay: gi * 0.07 }}
+                style={{ background: 'linear-gradient(145deg, #191919 0%, #161616 100%)' }}
               >
-                <h3 className="text-xs font-mono text-accent tracking-widest uppercase mb-4">{group.category}</h3>
+                {/* Background monogram */}
+                <span
+                  className="absolute top-3 right-4 font-mono text-[2.5rem] font-bold leading-none
+                             text-white/[0.03] select-none pointer-events-none"
+                  aria-hidden="true"
+                >
+                  {categoryIcons[group.category] ?? '#'}
+                </span>
+
+                {/* Header */}
+                <div className="mb-5">
+                  <h3 className="text-[11px] font-mono text-accent tracking-[0.18em] uppercase">
+                    {group.category}
+                  </h3>
+                  <div className="mt-2 w-6 h-px bg-accent/40" />
+                </div>
+
+                {/* Pills */}
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map(skill => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 bg-subtle text-gray-300 text-xs rounded-md border border-border hover:border-accent/50 hover:text-accent transition-all duration-200 cursor-default"
-                    >
+                    <span key={skill} className="skill-pill">
                       {skill}
                     </span>
                   ))}

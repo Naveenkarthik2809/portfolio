@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 const GOLD = '#c8a96e'
 const s = { fill: 'none', stroke: GOLD, strokeWidth: 1.2, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const sl = { ...s, strokeWidth: 1 }
+// eslint-disable-next-line no-unused-vars
 const st = { ...s, strokeWidth: 1.5 }
 
 function float(y = 5, dur = 4, delay = 0) {

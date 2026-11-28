@@ -1,54 +1,104 @@
 import { motion } from 'framer-motion'
-import { useInView } from '../hooks/useInView'
 import { FiGithub, FiExternalLink } from 'react-icons/fi'
+import { useInView } from '../hooks/useInView'
+import projects from '../data/projects'
 
-const projects = [
-  {
-    title: 'PlantShield AI',
-    subtitle: 'Plant Disease Detection & Renewable Energy Forecasting',
-    description:
-      'An AI-powered platform that detects plant diseases from leaf images using deep learning (CNN/TensorFlow). Combined with an ML-based renewable energy forecasting system for solar and wind plants, integrating Groq-powered LLM insights, real-time weather data, JWT authentication, and automated schedule optimization for grid compliance.',
-    tech: ['Python', 'Flask', 'scikit-learn', 'Groq API', 'React', 'Tailwind CSS', 'SQLite', 'JWT'],
-    github: 'https://github.com/Naveenkarthik2809/plantshieldAI',
-    featured: true,
-  },
-  {
-    title: 'Adaptive AI Learning Companion',
-    subtitle: 'Personalized AI Learning Assistant',
-    description:
-      'A personalized AI learning assistant built with React.js, TypeScript, and WebAssembly. Leverages RunAnywhere SDK and WebGPU for client-side AI inference, delivering adaptive learning experiences with zero server dependency.',
-    tech: ['React.js', 'TypeScript', 'WebAssembly', 'WebGPU', 'Web Workers', 'Vercel'],
-    github: 'https://github.com/Naveenkarthik2809/AI-Learning-Assistant',
-    featured: true,
-  },
-  {
-    title: 'SecureVote',
-    subtitle: 'Digital Voting Platform',
-    description:
-      'A secure full-stack digital voting system with JWT-based authentication and role-based access control (Admin, Officer, Voter). Implemented Spring Boot REST APIs for election management, candidate registration, secure vote casting, and real-time result publishing.',
-    tech: ['Spring Boot', 'React', 'JWT', 'REST APIs', 'MongoDB'],
-    github: 'https://github.com/Naveenkarthik2809',
-  },
-  {
-    title: 'Fitness Tracking App',
-    subtitle: 'Full Stack Health & Wellness App',
-    description:
-      'A full-stack fitness tracking web application with secure authentication and personalized dashboards. Built with Express.js, MongoDB, JWT, and bcrypt. Features user registration/login, real-time fitness statistics, and profile management following MVC architecture.',
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Axios'],
-    github: 'https://github.com/Naveenkarthik2809',
-  },
-  {
-    title: 'E-Commerce Website',
-    subtitle: 'Full Stack Shopping Platform',
-    description:
-      'A full-stack e-commerce platform with responsive UI design, secure user authentication, product catalog management, shopping cart functionality, and streamlined order processing workflow ensuring smooth navigation and optimized front-end performance.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/Naveenkarthik2809',
-  },
-]
+function ProjectCard({ project, index, inView }) {
+  const isFeatured = project.featured
+
+  return (
+    <motion.div
+      className={`group relative rounded-2xl border flex flex-col h-full overflow-hidden
+                  transition-all duration-300
+                  ${isFeatured
+                    ? 'border-accent/20 hover:border-accent/50'
+                    : 'border-border hover:border-accent/25'
+                  }`}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.09 }}
+      style={{
+        background: isFeatured
+          ? 'linear-gradient(145deg, #1c1a16 0%, #161616 60%)'
+          : 'linear-gradient(145deg, #191919 0%, #161616 100%)',
+        boxShadow: isFeatured
+          ? '0 0 0 1px rgba(200,169,110,0.06), inset 0 1px 0 rgba(200,169,110,0.06)'
+          : 'none',
+      }}
+    >
+      {/* Top accent line for featured */}
+      {isFeatured && (
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+      )}
+
+      <div className="p-7 flex flex-col flex-1">
+        {/* Header row */}
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-[17px] font-semibold text-white leading-snug mb-1
+                           group-hover:text-accent transition-colors duration-200">
+              {project.title}
+            </h3>
+            <p className="text-[11px] font-mono text-muted truncate">{project.subtitle}</p>
+          </div>
+          {isFeatured && (
+            <span className="shrink-0 text-[9px] font-mono font-medium text-accent
+                             border border-accent/30 bg-accent/5 px-2 py-1 rounded-full tracking-widest uppercase">
+              Featured
+            </span>
+          )}
+        </div>
+
+        {/* Description */}
+        <p className="text-sm text-gray-400 leading-[1.75] flex-1 mb-5">
+          {project.desc}
+        </p>
+
+        {/* Tech stack */}
+        <div className="flex flex-wrap gap-1.5 mb-6">
+          {project.tech.map(t => (
+            <span key={t} className="tech-tag">{t}</span>
+          ))}
+        </div>
+
+        {/* Links — pinned to card bottom */}
+        <div className="flex items-center gap-4 pt-4 border-t border-border/50 mt-auto">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted
+                         hover:text-accent transition-colors duration-200"
+              aria-label={`GitHub — ${project.title}`}
+            >
+              <FiGithub size={14} /> View Code
+            </a>
+          )}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted
+                         hover:text-accent transition-colors duration-200"
+              aria-label={`Live — ${project.title}`}
+            >
+              <FiExternalLink size={14} /> Live Demo
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Projects() {
   const [ref, inView] = useInView()
+
+  // Split: featured first, then rest
+  const featured = projects.filter(p => p.featured)
+  const rest = projects.filter(p => !p.featured)
 
   return (
     <section id="projects" className="bg-surface">
@@ -63,51 +113,23 @@ export default function Projects() {
           <h2 className="section-title">Projects</h2>
           <div className="section-divider" />
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((p, i) => (
-              <motion.div
-                key={p.title}
-                className="card group flex flex-col h-full relative overflow-hidden"
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                {p.featured && (
-                  <span className="absolute top-4 right-4 text-[10px] font-mono text-accent border border-accent/30 px-2 py-0.5 rounded">
-                    Featured
-                  </span>
-                )}
+          {/* Featured row */}
+          {featured.length > 0 && (
+            <div className="grid md:grid-cols-2 gap-5 mb-5">
+              {featured.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={i} inView={inView} />
+              ))}
+            </div>
+          )}
 
-                <div className="mb-4">
-                  <h3 className="text-lg font-semibold text-white group-hover:text-accent transition-colors duration-200">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs text-muted font-mono mt-0.5">{p.subtitle}</p>
-                </div>
-
-                <p className="text-gray-400 text-sm leading-relaxed flex-1 mb-5">{p.description}</p>
-
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {p.tech.map(t => (
-                    <span key={t} className="text-[11px] px-2 py-1 bg-bg border border-border rounded text-gray-400">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-3">
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 text-sm text-gray-400 hover:text-accent transition-colors duration-200"
-                  >
-                    <FiGithub size={15} /> GitHub
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {/* Rest */}
+          {rest.length > 0 && (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {rest.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={featured.length + i} inView={inView} />
+              ))}
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

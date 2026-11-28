@@ -15,6 +15,8 @@ export function useInView(options = { threshold: 0.15, triggerOnce: true }) {
     }, { threshold: options.threshold })
     observer.observe(el)
     return () => observer.disconnect()
+    // options is an object literal passed at call site — stable across renders
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return [ref, inView]

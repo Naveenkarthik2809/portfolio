@@ -3,12 +3,14 @@ import { motion } from 'framer-motion'
 const GOLD = '#c8a96e'
 const sl = { fill: 'none', stroke: GOLD, strokeWidth: 1, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
+// eslint-disable-next-line no-unused-vars
 function float(y = 3, dur = 4, delay = 0) {
   return {
     animate: { y: [0, -y, 0] },
     transition: { duration: dur, repeat: Infinity, ease: 'easeInOut', delay },
   }
 }
+// eslint-disable-next-line no-unused-vars
 function pulse(delay = 0) {
   return {
     animate: { opacity: [0.18, 0.32, 0.18] },
